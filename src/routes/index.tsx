@@ -195,7 +195,7 @@ function WhyBiss() {
       icon: Wrench,
       title: "Technical Expertise",
       body: "Metallurgists, mechanical engineers and composite specialists — 25+ years combined.",
-      video: "3.mp4",
+      video: "2.mp4",
       poster: "1.jpg",
     },
     {
