@@ -1,0 +1,232 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   BISS LABS — Design System
+   Light theme · engineering red accent · precision typography
+   ============================================================ */
+
+@theme inline {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-paper-warm: var(--paper-warm);
+  --color-red: var(--red);
+  --color-red-hot: var(--red-hot);
+  --color-hairline: var(--hairline);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-700: var(--neutral-700);
+}
+
+:root {
+  --paper: oklch(0.985 0.003 90);       /* #FAFAF9 */
+  --paper-warm: oklch(0.975 0.004 85);  /* #F7F6F4 */
+  --ink: oklch(0.13 0.005 260);         /* #0B0B0C */
+  --red: oklch(0.58 0.22 27);           /* #D5261D */
+  --red-hot: oklch(0.62 0.235 27);      /* #E8302B */
+  --hairline: oklch(0.92 0.004 80);     /* #E7E5E2 */
+  --neutral-500: oklch(0.55 0.005 260); /* #6B6B6B */
+  --neutral-700: oklch(0.68 0.004 260); /* #9C9C9C */
+
+  --radius: 4px;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-warm);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-warm);
+  --muted-foreground: var(--neutral-500);
+  --accent: var(--red);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: var(--red);
+  --destructive-foreground: oklch(1 0 0);
+  --border: var(--hairline);
+  --input: var(--hairline);
+  --ring: var(--red);
+}
+
+.dark {
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --card: oklch(0.18 0.005 260);
+  --card-foreground: var(--paper);
+  --popover: oklch(0.18 0.005 260);
+  --popover-foreground: var(--paper);
+  --primary: var(--paper);
+  --primary-foreground: var(--ink);
+  --secondary: oklch(0.22 0.005 260);
+  --secondary-foreground: var(--paper);
+  --muted: oklch(0.22 0.005 260);
+  --muted-foreground: var(--neutral-700);
+  --accent: var(--red);
+  --accent-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--red);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+  ::selection {
+    background: var(--red);
+    color: #fff;
+  }
+}
+
+/* Blueprint / graph-paper background utility */
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(to right, oklch(0 0 0 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0 0 0 / 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@utility bg-blueprint-dark {
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Eyebrow label */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@utility eyebrow-muted {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--neutral-500);
+}
+
+/* Section index numbering */
+@utility section-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--neutral-500);
+}
+
+@utility hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+@utility hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+
+/* Magnetic button base */
+@utility btn-ink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  border-radius: 2px;
+  transition: background 220ms ease, transform 220ms ease;
+  cursor: pointer;
+}
+@utility btn-ink-hover {
+  background: var(--red);
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 21px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 2px;
+  transition: all 220ms ease;
+  cursor: pointer;
+}
+
+/* Cursor crosshair (desktop only, toggled via body class) */
+body.has-custom-cursor,
+body.has-custom-cursor * {
+  cursor: none !important;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes draw-line {
+  from { stroke-dashoffset: var(--dash, 1000); }
+  to { stroke-dashoffset: 0; }
+}
